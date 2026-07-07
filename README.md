@@ -115,3 +115,11 @@ fix: correct Sunday boundary condition in streak reset logic
 ```
 
 See the project brief for full submission requirements.
+
+### Below is the git log oneline output:
+c74ca03 fix: added distinct function to song search query to eliminate duplicate records
+6e19a9c fix: removed slicing from playlisst song query
+a7b8f31 fix: change recent threshold to 15 minutes for live lestening feed
+2e03148 fixed: removed the broken constraint to prevent  listing streak reset
+2dfdeaa Add .gitignore file and update README with setup instructions
+7b64551 initial commit
