@@ -1,3 +1,22 @@
+
+# Project 5 Submission: Mixtape Bug Hunt
+
+## AI Usage Section
+I utilized AI tools as a collaborative debugging partner to help in codebase navigation and isolate tricky framework behaviors. Specifically, the AI assisted in tracing out the SQLAlchemy database entity mappings in `models.py` and clarifying Python's 0-indexed `datetime.weekday()` behavior for Sunday constraints. While the AI was highly effective at clarifying how execution flows from the route layer down to the services layer, I manually verified each root cause by running `pytest` locally to catch the exact assertion failures before applying the targeted logic fixes.
+
+## Codebase Map
+* **app.py**: Configures the Flask application factory, registers the blueprints, and initializes the SQLAlchemy database instance.
+* **models.py**: Defines the application core data models (`User`, `Song`, `Playlist`, `Notification`, `Rating`) and sets up relational associations, including the `playlist_entries` join table.
+* **routes/**: Contains the blueprint controllers (`songs.py`, `playlists.py`, `users.py`, `feed.py`) that handle HTTP input sanitization, parsing, and JSON response formatting.
+* **services/**: Houses the core business and domain logic layer where data filtering, tracking updates, and transactions take place.
+
+### Data Flow Example 
+1. A client triggers a `POST` request to `/songs/<song_id>/rate`.
+2. The controller route in `routes/songs.py` parses the incoming `score` and `user_id`.
+3. The route delegates the business action directly to `rate_song()` inside `services/notification_service.py`.
+4. The service layer queries the database via SQLAlchemy, updates or creates a `Rating` record, dispatches a relevant `Notification` to the song's original sharing user, and commits the transaction to the database.
+
+
 ## The first issue: My listening streak keeps resetting
 
 ### Firest step reproducing:
